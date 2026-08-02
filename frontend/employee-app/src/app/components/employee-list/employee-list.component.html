@@ -3,9 +3,19 @@
     <div>
       <p class="eyebrow">Workforce</p>
       <h1>Employee Management</h1>
-      <p class="subtitle">Add, edit, search, and page through employee records.</p>
+      <p class="subtitle">
+        @if (isAdmin) {
+          Add, edit, search, and page through employee records.
+        } @else {
+          Browse employees. Admin login is required to add or delete.
+        }
+      </p>
     </div>
-    <a routerLink="/employees/new" class="btn btn-primary">+ Add Employee</a>
+    @if (isAdmin) {
+      <a routerLink="/employees/new" class="btn btn-primary">+ Add Employee</a>
+    } @else {
+      <a routerLink="/login" class="btn btn-primary">Admin Login</a>
+    }
   </header>
 
   @if (errorMessage) {
@@ -69,7 +79,11 @@
       <div class="empty">
         <h2>No employees found</h2>
         <p>Try clearing filters or add your first employee.</p>
-        <a routerLink="/employees/new" class="btn btn-primary">Add Employee</a>
+        @if (isAdmin) {
+          <a routerLink="/employees/new" class="btn btn-primary">Add Employee</a>
+        } @else {
+          <a routerLink="/login" class="btn btn-primary">Admin Login to add</a>
+        }
       </div>
     } @else {
       <table>
@@ -111,10 +125,14 @@
                 </span>
               </td>
               <td class="actions">
-                <a [routerLink]="['/employees', emp.id, 'edit']" class="btn btn-small">Edit</a>
-                <button type="button" class="btn btn-small btn-danger" (click)="deleteEmployee(emp)">
-                  Delete
-                </button>
+                @if (isAdmin) {
+                  <a [routerLink]="['/employees', emp.id, 'edit']" class="btn btn-small">Edit</a>
+                  <button type="button" class="btn btn-small btn-danger" (click)="deleteEmployee(emp)">
+                    Delete
+                  </button>
+                } @else {
+                  <span class="muted">Login as admin to manage</span>
+                }
               </td>
             </tr>
           }

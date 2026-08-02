@@ -3,7 +3,13 @@
     <a routerLink="/employees" class="brand">Emp<span>Manager</span></a>
     <div class="nav-links">
       <a routerLink="/employees" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Employees</a>
-      <a routerLink="/employees/new" routerLinkActive="active">Add Employee</a>
+      @if (session$ | async; as session) {
+        <a routerLink="/employees/new" routerLinkActive="active">Add Employee</a>
+        <span class="user-chip">{{ session.username }}</span>
+        <button type="button" class="btn btn-ghost btn-small" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Admin Login</a>
+      }
     </div>
   </nav>
 

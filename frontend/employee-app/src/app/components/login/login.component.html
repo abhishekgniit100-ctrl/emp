@@ -1,0 +1,27 @@
+<div class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <p class="eyebrow">Admin access</p>
+    <h1>EmpManager Login</h1>
+    <p class="subtitle">Only admin can add or delete employees.</p>
+
+    @if (errorMessage) {
+      <div class="alert alert-error">{{ errorMessage }}</div>
+    }
+
+    <label>
+      <span>Login name</span>
+      <input type="text" formControlName="username" autocomplete="username" placeholder="admin" />
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input type="password" formControlName="password" autocomplete="current-password" placeholder="admin" />
+    </label>
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading">
+      {{ loading ? 'Signing in...' : 'Login' }}
+    </button>
+
+    <p class="hint">Default credentials: <strong>admin</strong> / <strong>admin</strong></p>
+  </form>
+</div>

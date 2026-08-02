@@ -1,6 +1,7 @@
 using EmployeeApi.Data;
 using EmployeeApi.DTOs;
 using EmployeeApi.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -88,6 +89,8 @@ public class EmployeesController : ControllerBase
         return Ok(MapToDto(employee));
     }
 
+    /// <summary>Admin only — add employee.</summary>
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [RequestSizeLimit(MaxFileSize + 1024 * 100)]
     public async Task<ActionResult<EmployeeDto>> CreateEmployee([FromForm] EmployeeFormDto form)
@@ -131,6 +134,8 @@ public class EmployeesController : ControllerBase
         return CreatedAtAction(nameof(GetEmployee), new { id = employee.Id }, dto);
     }
 
+    /// <summary>Admin only — edit employee.</summary>
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
     [RequestSizeLimit(MaxFileSize + 1024 * 100)]
     public async Task<ActionResult<EmployeeDto>> UpdateEmployee(int id, [FromForm] EmployeeFormDto form)
@@ -177,6 +182,8 @@ public class EmployeesController : ControllerBase
         return Ok(MapToDto(employee));
     }
 
+    /// <summary>Admin only — delete employee.</summary>
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteEmployee(int id)
     {

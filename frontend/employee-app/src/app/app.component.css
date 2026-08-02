@@ -31,6 +31,7 @@
 .nav-links {
   display: flex;
   gap: 0.75rem;
+  align-items: center;
 }
 
 .nav-links a {
@@ -45,6 +46,15 @@
 .nav-links a:hover {
   color: var(--ink);
   background: rgba(31, 111, 120, 0.1);
+}
+
+.user-chip {
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.35rem 0.7rem;
+  background: rgba(31, 111, 120, 0.1);
+  border-radius: 999px;
+  font-size: 0.9rem;
 }
 
 .content {
