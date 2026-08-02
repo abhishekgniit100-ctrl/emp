@@ -1,4 +1,14 @@
 @EmployeeApi_HostAddress = http://localhost:5135
+@token = 
+
+### Admin login (default: admin / admin)
+POST {{EmployeeApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
 
 ### Get departments
 GET {{EmployeeApi_HostAddress}}/api/departments
@@ -9,5 +19,6 @@ GET {{EmployeeApi_HostAddress}}/api/employees?pageNumber=1&pageSize=5
 ### Get employee by id
 GET {{EmployeeApi_HostAddress}}/api/employees/1
 
-### Delete employee
+### Delete employee (requires JWT)
 DELETE {{EmployeeApi_HostAddress}}/api/employees/1
+Authorization: Bearer {{token}}

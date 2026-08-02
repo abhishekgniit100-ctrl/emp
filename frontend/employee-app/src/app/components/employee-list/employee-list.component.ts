@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Department, Employee } from '../../models/employee.model';
 import { EmployeeService } from '../../services/employee.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -13,6 +14,9 @@ import { EmployeeService } from '../../services/employee.service';
   styleUrl: './employee-list.component.css'
 })
 export class EmployeeListComponent implements OnInit {
+  private readonly employeeService = inject(EmployeeService);
+  private readonly auth = inject(AuthService);
+
   employees: Employee[] = [];
   departments: Department[] = [];
 
@@ -29,7 +33,9 @@ export class EmployeeListComponent implements OnInit {
   errorMessage = '';
   successMessage = '';
 
-  constructor(private employeeService: EmployeeService) {}
+  get isAdmin(): boolean {
+    return this.auth.isAdmin();
+  }
 
   ngOnInit(): void {
     this.loadDepartments();
@@ -94,6 +100,11 @@ export class EmployeeListComponent implements OnInit {
   }
 
   deleteEmployee(employee: Employee): void {
+    if (!this.auth.isAdmin()) {
+      this.errorMessage = 'Only admin can delete employees. Please login.';
+      return;
+    }
+
     const name = `${employee.firstName} ${employee.lastName}`;
     if (!confirm(`Delete employee "${name}"? This cannot be undone.`)) return;
 
@@ -106,8 +117,11 @@ export class EmployeeListComponent implements OnInit {
         this.loadEmployees();
         setTimeout(() => (this.successMessage = ''), 3000);
       },
-      error: () => {
-        this.errorMessage = 'Failed to delete employee.';
+      error: (err) => {
+        this.errorMessage =
+          err?.status === 401
+            ? 'Session expired. Please login as admin again.'
+            : 'Failed to delete employee.';
       }
     });
   }
