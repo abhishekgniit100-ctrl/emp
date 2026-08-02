@@ -1,0 +1,13 @@
+<div class="shell">
+  <nav class="topnav">
+    <a routerLink="/employees" class="brand">Emp<span>Manager</span></a>
+    <div class="nav-links">
+      <a routerLink="/employees" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Employees</a>
+      <a routerLink="/employees/new" routerLinkActive="active">Add Employee</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

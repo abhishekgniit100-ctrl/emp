@@ -1,0 +1,155 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Workforce</p>
+      <h1>Employee Management</h1>
+      <p class="subtitle">Add, edit, search, and page through employee records.</p>
+    </div>
+    <a routerLink="/employees/new" class="btn btn-primary">+ Add Employee</a>
+  </header>
+
+  @if (errorMessage) {
+    <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+  @if (successMessage) {
+    <div class="alert alert-success">{{ successMessage }}</div>
+  }
+
+  <section class="filters" aria-label="Employee filters">
+    <div class="filter-grid">
+      <label>
+        <span>Search</span>
+        <input
+          type="text"
+          [(ngModel)]="search"
+          (keyup.enter)="onSearch()"
+          placeholder="Name, email, or phone"
+        />
+      </label>
+
+      <label>
+        <span>Department</span>
+        <select [(ngModel)]="departmentId">
+          <option [ngValue]="null">All departments</option>
+          @for (dept of departments; track dept.id) {
+            <option [ngValue]="dept.id">{{ dept.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select [(ngModel)]="isActiveFilter">
+          <option value="">All</option>
+          <option value="true">Active</option>
+          <option value="false">Inactive</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Page size</span>
+        <select [(ngModel)]="pageSize" (change)="onSearch()">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-secondary" (click)="onSearch()">Apply</button>
+      <button type="button" class="btn btn-ghost" (click)="clearFilters()">Clear</button>
+    </div>
+  </section>
+
+  <section class="table-wrap">
+    @if (loading) {
+      <p class="muted">Loading employees...</p>
+    } @else if (employees.length === 0) {
+      <div class="empty">
+        <h2>No employees found</h2>
+        <p>Try clearing filters or add your first employee.</p>
+        <a routerLink="/employees/new" class="btn btn-primary">Add Employee</a>
+      </div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (emp of employees; track emp.id) {
+            <tr>
+              <td>
+                @if (photoUrl(emp); as url) {
+                  <img [src]="url" [alt]="emp.firstName + ' photo'" class="avatar" />
+                } @else {
+                  <div class="avatar avatar-fallback">
+                    {{ emp.firstName.charAt(0) }}{{ emp.lastName.charAt(0) }}
+                  </div>
+                }
+              </td>
+              <td>
+                <div class="name-cell">
+                  <strong>{{ emp.firstName }} {{ emp.lastName }}</strong>
+                  <span>{{ emp.email }}</span>
+                </div>
+              </td>
+              <td>{{ emp.phoneNumber }}</td>
+              <td>{{ emp.departmentName || '—' }}</td>
+              <td>{{ emp.salary | currency:'USD':'symbol':'1.2-2' }}</td>
+              <td>
+                <span class="badge" [class.active]="emp.isActive" [class.inactive]="!emp.isActive">
+                  {{ emp.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a [routerLink]="['/employees', emp.id, 'edit']" class="btn btn-small">Edit</a>
+                <button type="button" class="btn btn-small btn-danger" (click)="deleteEmployee(emp)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <footer class="pager">
+        <p>
+          Showing page {{ pageNumber }} of {{ totalPages }}
+          ({{ totalCount }} total)
+        </p>
+        <div class="pager-buttons">
+          <button type="button" class="btn btn-ghost" [disabled]="pageNumber <= 1" (click)="goToPage(pageNumber - 1)">
+            Prev
+          </button>
+          @for (p of pages; track p) {
+            <button
+              type="button"
+              class="btn btn-ghost page-btn"
+              [class.current]="p === pageNumber"
+              (click)="goToPage(p)"
+            >
+              {{ p }}
+            </button>
+          }
+          <button
+            type="button"
+            class="btn btn-ghost"
+            [disabled]="pageNumber >= totalPages"
+            (click)="goToPage(pageNumber + 1)"
+          >
+            Next
+          </button>
+        </div>
+      </footer>
+    }
+  </section>
+</div>

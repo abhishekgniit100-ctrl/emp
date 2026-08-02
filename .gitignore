@@ -1,0 +1,18 @@
+# Ignore .NET build output
+**/bin/
+**/obj/
+**/.vs/
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Ignore Node / Angular
+**/node_modules/
+**/dist/
+**/.angular/
+*.log
+
+# OS / IDE
+.DS_Store
+.idea/
+*.user
+*.suo
