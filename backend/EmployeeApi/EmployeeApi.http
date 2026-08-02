@@ -1,0 +1,13 @@
+@EmployeeApi_HostAddress = http://localhost:5135
+
+### Get departments
+GET {{EmployeeApi_HostAddress}}/api/departments
+
+### Get paged employees
+GET {{EmployeeApi_HostAddress}}/api/employees?pageNumber=1&pageSize=5
+
+### Get employee by id
+GET {{EmployeeApi_HostAddress}}/api/employees/1
+
+### Delete employee
+DELETE {{EmployeeApi_HostAddress}}/api/employees/1
