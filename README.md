@@ -17,11 +17,21 @@ Full employee management workflow with Angular frontend and ASP.NET Core Web API
 - **Form controls**: text boxes, phone, salary, profile photo upload, department dropdown, active checkbox, date
 - **Search** by name, email, or phone
 
-## Connection string (LocalDB)
+## Database
+
+**Windows (SQL Server LocalDB)** — default in `appsettings.json`:
 
 ```
-Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=EmployeeDB;Integrated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=True;Application Name=EmployeeApi;Command Timeout=30
+Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=EmployeeDB;...
 ```
+
+**Linux / macOS / cross-platform** — default in `appsettings.Development.json` (SQLite):
+
+```
+Data Source=employee.db
+```
+
+The API picks SQL Server or SQLite automatically from the connection string.
 
 ## Run the API
 

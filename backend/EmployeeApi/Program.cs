@@ -38,8 +38,16 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing.");
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    if (IsSqlServerConnection(connectionString))
+        options.UseSqlServer(connectionString);
+    else
+        options.UseSqlite(connectionString);
+});
 
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 
@@ -107,3 +115,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
+static bool IsSqlServerConnection(string connectionString) =>
+    connectionString.Contains("localdb", StringComparison.OrdinalIgnoreCase) ||
+    connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase);
