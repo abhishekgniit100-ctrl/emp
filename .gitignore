@@ -16,3 +16,8 @@
 .idea/
 *.user
 *.suo
+
+# SQLite (development)
+backend/EmployeeApi/employee.db
+backend/EmployeeApi/employee.db-shm
+backend/EmployeeApi/employee.db-wal
