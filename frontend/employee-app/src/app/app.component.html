@@ -3,6 +3,7 @@
     <a routerLink="/employees" class="brand">Emp<span>Manager</span></a>
     <div class="nav-links">
       <a routerLink="/employees" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Employees</a>
+      <a routerLink="/weather" routerLinkActive="active">Weather</a>
       @if (session$ | async; as session) {
         <a routerLink="/employees/new" routerLinkActive="active">Add Employee</a>
         <span class="user-chip">{{ session.username }}</span>
