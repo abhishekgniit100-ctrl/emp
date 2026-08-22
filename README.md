@@ -16,6 +16,7 @@ Full employee management workflow with Angular frontend and ASP.NET Core Web API
 - **Paging**: Server-side paging with page size and filters
 - **Form controls**: text boxes, phone, salary, profile photo upload, department dropdown, active checkbox, date
 - **Search** by name, email, or phone
+- **Live weather**: city search or geolocation with 5-day forecast (Open-Meteo via .NET API)
 
 ## Connection string (LocalDB)
 
@@ -43,6 +44,16 @@ npm start
 
 - UI: `http://localhost:4200`
 - Login: `http://localhost:4200/login` with **admin** / **admin**
+- Weather: `http://localhost:4200/weather`
+
+## Weather API
+
+The .NET API proxies live data from [Open-Meteo](https://open-meteo.com/) (no API key required).
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/weather?city=London` | Current conditions + 5-day forecast for a city |
+| `GET /api/weather?latitude=51.5&longitude=-0.12` | Forecast by coordinates |
 
 ## Workflow
 

@@ -16,6 +16,12 @@ GET {{EmployeeApi_HostAddress}}/api/departments
 ### Get paged employees
 GET {{EmployeeApi_HostAddress}}/api/employees?pageNumber=1&pageSize=5
 
+### Get live weather by city (Open-Meteo via API)
+GET {{EmployeeApi_HostAddress}}/api/weather?city=London
+
+### Get live weather by coordinates
+GET {{EmployeeApi_HostAddress}}/api/weather?latitude=51.5074&longitude=-0.1278
+
 ### Get employee by id
 GET {{EmployeeApi_HostAddress}}/api/employees/1
 

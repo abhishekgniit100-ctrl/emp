@@ -1,0 +1,89 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Live data</p>
+      <h1>Weather Forecast</h1>
+      <p class="subtitle">Search any city or use your current location. Data is fetched live from Open-Meteo via the .NET API.</p>
+    </div>
+  </header>
+
+  <section class="search-panel" aria-label="Weather search">
+    <form class="search-form" (ngSubmit)="search()">
+      <label>
+        <span>City</span>
+        <input
+          type="text"
+          name="city"
+          [(ngModel)]="city"
+          placeholder="e.g. London, New York, Tokyo"
+          [disabled]="loading || locating"
+        />
+      </label>
+      <button type="submit" class="btn btn-primary" [disabled]="loading || locating">
+        {{ loading ? 'Loading…' : 'Get Weather' }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="useMyLocation()"
+        [disabled]="loading || locating"
+      >
+        {{ locating ? 'Locating…' : 'Use My Location' }}
+      </button>
+    </form>
+  </section>
+
+  @if (errorMessage) {
+    <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+
+  @if (forecast; as data) {
+    <section class="current-card" aria-label="Current weather">
+      <div class="current-main">
+        <span class="weather-icon" aria-hidden="true">{{ data.current.conditionIcon }}</span>
+        <div>
+          <p class="location">{{ locationLabel(data.location) }}</p>
+          <p class="condition">{{ data.current.condition }}</p>
+          <p class="temperature">{{ data.current.temperatureC | number: '1.0-1' }}°C</p>
+          <p class="feels-like">Feels like {{ data.current.apparentTemperatureC | number: '1.0-1' }}°C</p>
+        </div>
+      </div>
+
+      <dl class="current-stats">
+        <div>
+          <dt>Humidity</dt>
+          <dd>{{ data.current.humidityPercent }}%</dd>
+        </div>
+        <div>
+          <dt>Wind</dt>
+          <dd>{{ data.current.windSpeedKmh | number: '1.0-1' }} km/h {{ windDirection(data.current.windDirectionDegrees) }}</dd>
+        </div>
+        <div>
+          <dt>Timezone</dt>
+          <dd>{{ data.location.timezone }}</dd>
+        </div>
+        <div>
+          <dt>Coordinates</dt>
+          <dd>{{ data.location.latitude | number: '1.2-2' }}, {{ data.location.longitude | number: '1.2-2' }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="forecast-grid" aria-label="5-day forecast">
+      <h2>5-day outlook</h2>
+      <div class="daily-cards">
+        @for (day of data.daily; track day.date) {
+          <article class="daily-card">
+            <p class="daily-date">{{ formatDate(day.date) }}</p>
+            <span class="daily-icon" aria-hidden="true">{{ day.conditionIcon }}</span>
+            <p class="daily-condition">{{ day.condition }}</p>
+            <p class="daily-temps">
+              <span class="high">{{ day.temperatureMaxC | number: '1.0-0' }}°</span>
+              <span class="low">{{ day.temperatureMinC | number: '1.0-0' }}°</span>
+            </p>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</div>
