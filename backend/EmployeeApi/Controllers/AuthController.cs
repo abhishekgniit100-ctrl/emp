@@ -1,11 +1,13 @@
+using System.Security.Claims;
 using EmployeeApi.Data;
 using EmployeeApi.DTOs;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EmployeeApi.Models;
-using EmployeeApi.Services;
 
 namespace EmployeeApi.Controllers;
 
@@ -14,17 +16,18 @@ namespace EmployeeApi.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly AppDbContext _db;
-    private readonly IJwtTokenService _jwtTokenService;
     private readonly PasswordHasher<AdminUser> _passwordHasher = new();
+    private readonly IConfiguration _configuration;
 
-    public AuthController(AppDbContext db, IJwtTokenService jwtTokenService)
+    public AuthController(AppDbContext db, IConfiguration configuration)
     {
         _db = db;
-        _jwtTokenService = jwtTokenService;
+        _configuration = configuration;
     }
 
     /// <summary>
     /// Admin login. Default credentials: username = admin, password = admin
+    /// Sets an HttpOnly session cookie on success.
     /// </summary>
     [AllowAnonymous]
     [HttpPost("login")]
@@ -42,24 +45,50 @@ public class AuthController : ControllerBase
         if (result == PasswordVerificationResult.Failed)
             return Unauthorized(new { message = "Invalid username or password." });
 
-        var (token, expiresAt) = _jwtTokenService.CreateToken(user);
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Name, user.Username),
+            new(ClaimTypes.Role, user.Role)
+        };
+
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var principal = new ClaimsPrincipal(identity);
+        var sessionHours = _configuration.GetValue("Session:ExpireHours", 8);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            new AuthenticationProperties
+            {
+                IsPersistent = false,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddHours(sessionHours)
+            });
+
         return Ok(new LoginResponse
         {
-            Token = token,
             Username = user.Username,
-            Role = user.Role,
-            ExpiresAt = expiresAt
+            Role = user.Role
         });
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return Ok(new { message = "Logged out." });
+    }
+
+    [Authorize]
     [HttpGet("me")]
     public IActionResult Me()
     {
+        var role = User.FindFirst(ClaimTypes.Role)?.Value;
         return Ok(new
         {
             username = User.Identity?.Name,
-            role = User.IsInRole("Admin") ? "Admin" : null
+            role
         });
     }
 }

@@ -1,0 +1,12 @@
+{
+  "/api": {
+    "target": "http://localhost:5135",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/uploads": {
+    "target": "http://localhost:5135",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

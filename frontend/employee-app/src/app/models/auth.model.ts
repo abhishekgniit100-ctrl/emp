@@ -4,15 +4,16 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  token: string;
   username: string;
   role: string;
-  expiresAt: string;
 }
 
 export interface AuthSession {
-  token: string;
   username: string;
   role: string;
-  expiresAt: string;
+}
+
+export interface MeResponse {
+  username: string;
+  role: string;
 }
