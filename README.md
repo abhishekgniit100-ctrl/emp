@@ -2,13 +2,15 @@
 
 Full employee management workflow with Angular frontend and ASP.NET Core Web API backend.
 
-## Admin login (JWT)
+## Admin login (session cookie)
 
 - **Username:** `admin`
 - **Password:** `admin`
 - Only **Admin** can **add**, **edit**, or **delete** employees
 - Login page: http://localhost:4200/login
-- API: `POST /api/auth/login` returns a JWT used for protected actions
+- API: `POST /api/auth/login` sets an HttpOnly session cookie (`.EmployeeAuth`)
+- Logout: `POST /api/auth/logout`
+- Session check: `GET /api/auth/me`
 
 ## Features
 

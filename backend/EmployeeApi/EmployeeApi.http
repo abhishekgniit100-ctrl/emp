@@ -1,7 +1,7 @@
 @EmployeeApi_HostAddress = http://localhost:5135
-@token = 
 
-### Admin login (default: admin / admin)
+### Admin login (default: admin / admin) — sets .EmployeeAuth cookie
+# @name login
 POST {{EmployeeApi_HostAddress}}/api/auth/login
 Content-Type: application/json
 
@@ -9,6 +9,12 @@ Content-Type: application/json
   "username": "admin",
   "password": "admin"
 }
+
+### Current session
+GET {{EmployeeApi_HostAddress}}/api/auth/me
+
+### Logout
+POST {{EmployeeApi_HostAddress}}/api/auth/logout
 
 ### Get departments
 GET {{EmployeeApi_HostAddress}}/api/departments
@@ -19,6 +25,5 @@ GET {{EmployeeApi_HostAddress}}/api/employees?pageNumber=1&pageSize=5
 ### Get employee by id
 GET {{EmployeeApi_HostAddress}}/api/employees/1
 
-### Delete employee (requires JWT)
+### Delete employee (requires admin session cookie)
 DELETE {{EmployeeApi_HostAddress}}/api/employees/1
-Authorization: Bearer {{token}}
